@@ -1,0 +1,22 @@
+{
+    "name": "yoya/io_f4v",
+    "type": "library",
+    "description": "F4V (Flash Video, ISOBMFF based) library",
+    "keywords": ["f4v", "flash", "video", "isobmff"],
+    "homepage": "https://github.com/yoya/IO_F4V",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "yoya",
+            "email": "yoya@awm.jp"
+        }
+    ],
+    "require": {
+        "php": ">=5.4",
+        "yoya/io_bit": "^4.0",
+        "yoya/io_isobmff": "^4.0"
+    },
+    "autoload": {
+        "psr-0": { "IO_F4V": "." }
+    }
+}
