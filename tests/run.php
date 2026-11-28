@@ -357,5 +357,21 @@ for ($n = 0; $n < strlen($data); $n++) {
 }
 check('truncated sweep basic.f4v', $expect, $actual);
 
+/*
+ * f4vdump.php on the test data: exit status 0, no PHP warnings
+ */
+foreach (['basic.f4v', 'moov_first.f4v', 'large_mdat.f4v'] as $name) {
+    foreach ([[], ['-t'], ['-h'], ['-v'], ['-r']] as $args) {
+        list($code, $out, $err) = runPHP(array_merge(["$root/sample/f4vdump.php", '-f', "$dataDir/$name"], $args));
+        check("f4vdump.php ".implode(' ', $args)." $name", [0, [], true], [$code, phpErrors($err.$out), strlen($out) > 0]);
+    }
+}
+list($code, $out, $err) = runPHP(["$root/sample/f4vdump.php", '-f', '-', '-t'], file_get_contents("$dataDir/basic.f4v"));
+check('f4vdump.php stdin', [0, [], "type:ftyp\ntype:free\ntype:mdat\ntype:moov\n"], [$code, phpErrors($err.$out), substr($out, 0, 40)]);
+list($code, $out, $err) = runPHP(["$root/sample/f4vdump.php", '-f', "$dataDir/truncated.f4v"]);
+check('f4vdump.php truncated.f4v', [1, [], 0], [$code, phpErrors($err.$out), strpos($out, 'ERROR: f4vdump: ')]);
+list($code, $out, $err) = runPHP(["$root/sample/f4vdump.php"]);
+check('f4vdump.php usage', [1, [], 0], [$code, phpErrors($err.$out), strpos($err, 'Usage: ')]);
+
 echo "passed: $passed, failed: $failed".PHP_EOL;
 exit($failed ? 1 : 0);
