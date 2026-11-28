@@ -37,8 +37,9 @@ IO_ISOBMFF・IO_Bit・IO_ICC は vendor/ (composer install) か include_path か
 6. GitHub リリース
    - これまで GitHub リリースは作っていない。作るよう指示されたら、タイトルは変更の要約にし、利用者が読んで分かる言葉で書く。
 7. Wiki
-   - Wiki は別リポジトリ (`git@github.com:yoya/IO_F4V.wiki.git`)。GitHub の Web 画面で最初のページを作るまでは存在しない。無ければこの手順は飛ばす。
-   - あれば、今回の変更で古くなった記述が無いか見て、あれば直す。README と食い違わないようにする。
+   - Wiki は別リポジトリ (`git@github.com:yoya/IO_F4V.wiki.git`)。Home (紹介・インストール・ページ一覧) がある。設計やメソッド一覧は IO_ISOBMFF の Wiki を指している。
+   - Format (ファイル形式の解説。入門から実務までの 4 段階、図は Wiki の images/ の SVG) のページもある。形式の扱いを変えたら (読めるようになった版や拡張、直した制限など)、その記述も直す。
+   - 今回の変更で古くなった記述が無いか見て、あれば直す。README と食い違わないようにする。
 8. 反映の確認
    - Packagist (`yoya/io_f4v`) に新しい版が反映されていることを確かめる (リリースを作ったなら、最新版として見えていることも)。
    - まだ Packagist に登録されていない。最初のリリースの前に登録が要る。
