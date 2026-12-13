@@ -5,7 +5,7 @@ F4V (ISOBMFF 形式の Flash Video) の box 構造を扱う PHP ライブラリ 
 # 互換性
 
 IO_F4V に依存するライブラリは無い (`../IO_*/composer.json` と require を grep して確認。IO_FLV は別物で IO_F4V を使っていない)。利用者は sample/ と外部の人。
-一方、IO_F4V の挙動はほぼ IO_ISOBMFF で決まる。F4V の不具合の多くは IO_ISOBMFF 側で直すことになるので、その場合は IO_ISOBMFF の CLAUDE.md に従う。
+一方、IO_F4V の挙動はほぼ IO_ISOBMFF で決まる。F4V の不具合の多くは IO_ISOBMFF 側で直すことになるので、その場合は IO_ISOBMFF の AGENTS.md に従う。
 
 - 既存の挙動を変える修正は、依存側 (`../IO_*`) と sample/ での使われ方を grep で確かめてから行う。
 - 明らかなバグ修正以外で挙動が変わるもの (サンプルの出力形式、オプション、エラー時の動きなど) は、メジャーバージョンを上げて扱う。
