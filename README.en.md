@@ -90,7 +90,6 @@ For use from PHP (`parse`, `build`, `getBoxesByTypes`, ...), see the IO_ISOBMFF 
 - The limitations of IO_ISOBMFF apply as they are (see "Known limitations" in the IO_ISOBMFF README).
 - IO_ISOBMFF mainly targets HEIF/AVIF and parses few of the F4V (video) boxes. It reads into moov, trak and mdia, and parses ftyp, mvhd, tkhd, hdlr and a few others. mdhd, edts, minf (and stbl, stsd, stco, ... under it), udta and F4V-specific boxes (abst, afra, ...) are not parsed (build writes their original bytes).
 - build does not rewrite stco/co64 (chunk offsets). If a box before mdat changes its size, the chunk offsets become wrong.
-- Building an F4V makes IO_ISOBMFF print `ERROR mdat no _mdatId` to STDERR (the output is not affected).
 - f4vdump.php accepts `-v` but it does nothing for now.
 
 # Test
